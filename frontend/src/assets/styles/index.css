@@ -1,20 +1,49 @@
+/* ================= GLOBAL ================= */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fb;
+  color: #111;
+}
+
 main {
   min-height: 80vh;
-  margin-top: 80px;
+  margin-top: 90px;
 }
 
-.rating span {
-  margin: 0.1rem;
+/* ================= NAVBAR ================= */
+
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #eeeeee;
 }
 
-.rating svg {
-  color: #f8e825;
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-.rating-text {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding-left: 0.5rem;
+/* ================= PRODUCT CARD ================= */
+
+.product-card {
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+  border-radius: 14px;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.product-img {
+  height: 200px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
 }
 
 .product-title {
@@ -22,33 +51,163 @@ main {
   -webkit-box-orient: vertical;
   overflow: hidden;
   -webkit-line-clamp: 2;
+  font-weight: 600;
+  color: #222;
 }
 
-table td,
-table th {
-  text-align: center;
+.product-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0d6efd;
 }
+
+/* ================= RATING ================= */
+
+.rating span {
+  margin: 0.1rem;
+}
+
+.rating svg {
+  color: #ffcc00;
+}
+
+.rating-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding-left: 0.5rem;
+  color: #555;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-outline-dark,
+.btn-dark {
+  border-radius: 30px;
+  padding: 6px 18px;
+}
+
+/* ================= REVIEW SECTION ================= */
 
 .review {
   margin-top: 30px;
 }
 
 .review h2 {
-  font-size: 24px;
-  background: #f4f4f4;
-  padding: 10px;
-  border: 1px solid #ddd;
+  font-size: 22px;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #eeeeee;
 }
 
 .review button {
   margin-top: 10px;
 }
 
-.carousel-caption {
+/* ================= TABLE ================= */
+
+table td,
+table th {
+  text-align: center;
+}
+
+/* ================= TECHNOVA CAROUSEL ================= */
+
+.tech-carousel {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.carousel-image-wrapper {
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fb;
+}
+
+.carousel-img {
+  max-height: 380px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.carousel-img:hover {
+  transform: scale(1.05);
+}
+
+.tech-caption {
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  border-radius: 12px;
+  padding: 15px 25px;
+  bottom: 30px;
+}
+
+.tech-price {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+/* ================= SMOOTH EFFECTS ================= */
+
+.card,
+.carousel,
+.btn {
+  transition: all 0.3s ease;
+}
+
+/* ===== PRODUCT BADGES ===== */
+
+.product-card {
+  position: relative;
+}
+
+/* Top Seller */
+.top-badge {
   position: absolute;
-  width: 100%;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  top: 15px;
+  left: 15px;
+  background: #0d6efd;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Out of Stock */
+.stock-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #dc3545;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* ================= FOOTER ================= */
+
+.tech-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #eeeeee;
+  margin-top: 50px;
+}
+
+.tech-footer h5 {
+  letter-spacing: 1px;
+}
+
+.tech-footer p {
+  font-size: 0.9rem;
 }

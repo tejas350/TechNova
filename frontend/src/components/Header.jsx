@@ -30,41 +30,44 @@ const Header = () => {
 
   return (
     <Navbar
-      bg='dark'
-      variant='dark'
-      expand='md'
+      bg="white"
+      expand="md"
       collapseOnSelect
-      className='fixed-top z-2 '
+      className="fixed-top shadow-sm py-3"
     >
       <Container>
-        <LinkContainer to='/'>
-          <Navbar.Brand>MERN Shop</Navbar.Brand>
+        <LinkContainer to="/">
+          <Navbar.Brand className="fw-bold fs-3 text-dark">
+            TechNova
+          </Navbar.Brand>
         </LinkContainer>
-        <Navbar.Toggle aria-controls='basic-navbar-nav' />
-        <Navbar.Collapse id='basic-navbar-nav'>
-          <Nav className='ms-auto m-2'>
+
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className="ms-auto align-items-center">
+
             <SearchBox />
-            <LinkContainer to='/cart'>
-              <Nav.Link>
-                <FaShoppingCart style={{ marginRight: '5px' }} />
+
+            <LinkContainer to="/cart">
+              <Nav.Link className="text-dark">
+                <FaShoppingCart className="me-1" />
                 Cart
                 {cartItems.length > 0 && (
-                  <Badge
-                    pill
-                    bg='warning'
-                    style={{ marginLeft: '5px' }}
-                    className='text-dark'
-                  >
-                    <strong>
-                      {cartItems.reduce((acc, item) => acc + item.qty, 0)}
-                    </strong>
+                  <Badge pill bg="primary" className="ms-1">
+                    {cartItems.reduce((acc, item) => acc + item.qty, 0)}
                   </Badge>
                 )}
               </Nav.Link>
             </LinkContainer>
+
             {userInfo ? (
-              <NavDropdown title={`Hello👋, ${userInfo.name}`} id='username'>
-                <LinkContainer to='/profile'>
+              <NavDropdown
+                title={`Hello 👋, ${userInfo.name}`}
+                id="username"
+                align="end"
+              >
+                <LinkContainer to="/profile">
                   <NavDropdown.Item>Profile</NavDropdown.Item>
                 </LinkContainer>
                 <NavDropdown.Item onClick={logoutHandler}>
@@ -72,30 +75,19 @@ const Header = () => {
                 </NavDropdown.Item>
               </NavDropdown>
             ) : (
-              <LinkContainer to='/login'>
-                <Nav.Link>
-                  <FaUser style={{ marginRight: '5px' }} />
+              <LinkContainer to="/login">
+                <Nav.Link className="text-dark">
+                  <FaUser className="me-1" />
                   Sign In
                 </Nav.Link>
               </LinkContainer>
             )}
-            {/* {userInfo && userInfo.isAdmin && (
-                <NavDropdown title='Admin' id='adminmenu'>
-                  <LinkContainer to='/admin/product-list'>
-                    <NavDropdown.Item>Products</NavDropdown.Item>
-                  </LinkContainer>
-                  <LinkContainer to='/admin/order-list'>
-                    <NavDropdown.Item>Orders</NavDropdown.Item>
-                  </LinkContainer>
-                  <LinkContainer to='/admin/user-list'>
-                    <NavDropdown.Item>Users</NavDropdown.Item>
-                  </LinkContainer>
-                </NavDropdown>
-              )} */}
+
           </Nav>
         </Navbar.Collapse>
       </Container>
     </Navbar>
+
   );
 };
 
